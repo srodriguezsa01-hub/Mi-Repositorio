@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Citas - Clínica San Rafael</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+ <!-- Navbar Mejorada - Clínica San Rafael (Mis Citas Activo) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-heart-pulse me-2" viewBox="0 0 16 16">
+          <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.995.78 5.323 1.508 7H.43c-2.128-5.697 4.165-8.83 7.394-5.857.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17c3.23-2.974 9.522.159 7.394 5.856h-1.078c.728-1.677.59-3.005.108-3.947C13.486.878 10.4.28 8.717 2.01L8 2.748ZM2.212 10h1.315C4.593 11.183 6.05 12.458 8 13.795c1.949-1.337 3.407-2.612 4.473-3.795h1.315c-1.265 1.566-3.14 3.25-5.788 5-2.648-1.75-4.523-3.434-5.788-5Z"/>
+        </svg>
+        Clínica Jesus del Norte
+      </a>
+  
+      <!-- Botón hamburguesa -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarNav" aria-controls="navbarNav" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="especialidades.html">Especialidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="reserva.html">Reservar Cita</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold active" aria-current="page" href="citas.html">Mis Citas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Header -->
+  <header class="page-header bg-primary text-white text-center py-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Mis Citas Reservadas</h1>
+      <p class="lead">Administra y consulta todas tus citas médicas</p>
+    </div>
+  </header>
+
+  <!-- Sección de Citas -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h3 class="fw-bold">Lista de Citas</h3>
+          <p class="text-muted">Encuentra todas tus citas programadas</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="reserva.html" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+            </svg>
+            Nueva Cita
+          </a>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="filtroEspecialidad" class="form-label fw-semibold">Filtrar por Especialidad</label>
+              <select class="form-select" id="filtroEspecialidad">
+                <option value="">Todas las especialidades</option>
+                <option value="Cardiología">Cardiología</option>
+                <option value="Pediatría">Pediatría</option>
+                <option value="Traumatología">Traumatología</option>
+                <option value="Ginecología">Ginecología</option>
+                <option value="Oftalmología">Oftalmología</option>
+                <option value="Dermatología">Dermatología</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="filtroEstado" class="form-label fw-semibold">Filtrar por Estado</label>
+              <select class="form-select" id="filtroEstado">
+                <option value="">Todos los estados</option>
+                <option value="Programada">Programada</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Completada">Completada</option>
+              </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <button id="btnLimpiarFiltros" class="btn btn-outline-secondary w-100">Limpiar Filtros</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje sin citas -->
+      <div id="sinCitas" class="card shadow-sm text-center py-5 d-none">
+        <div class="card-body">
+          <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="text-muted mb-3" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="M5 6.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/>
+          </svg>
+          <h4 class="fw-bold mb-3">No hay citas registradas</h4>
+          <p class="text-muted mb-4">Aún no has reservado ninguna cita médica. ¡Agenda tu primera consulta ahora!</p>
+          <a href="reserva.html" class="btn btn-primary">Reservar Cita</a>
+        </div>
+      </div>
+
+      <!-- Tabla de citas -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle d-none" id="tablaCitas">
+          <thead class="table-primary">
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Especialidad</th>
+              <th>Médico</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p class="mb-1">&copy; 2025 Clínica Jesus del Norte. Todos los derechos reservados.</p>
+      <p class="mb-0">Diseñado con ❤️ para tu bienestar.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/citas.js"></script>
+</body>
+</html>
